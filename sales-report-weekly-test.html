@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Weekly Sales Report (TEST)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="modern/css/styles.css">
+    <link rel="stylesheet" href="modern/css/responsive.css">
+    <link rel="stylesheet" href="mega-menu.css">
+    <link rel="stylesheet" href="pdf-reports-autohide.css">
+    
+    <!-- API Configuration -->
+    <script src="api-config.js"></script>
+    <!-- RDS Fix - This must come AFTER api-config.js -->
+    <script src="api-config-rds-fix.js"></script>
+    
+    <style>
+        .test-banner {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-banner">
+        TEST VERSION - Testing RDS CORS Fix
+    </div>
+    
+    <div id="megaMenuContainer"></div>
+    
+    <div class="container">
+        <div class="report-container">
+            <div class="report-header">
+                <h1>Weekly Sales Report - <span id="reportDate"></span></h1>
+                <div class="header-controls">
+                    <button class="refresh-btn" onclick="location.reload()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="print-btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            
+            <div id="loadingIndicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>Loading weekly sales data...</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorText"></p>
+            </div>
+            
+            <div class="report-content">
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Agent Name</th>
+                            <th>Zone</th>
+                            <th>Tier</th>
+                            <th>Sales</th>
+                            <th>Collected</th>
+                            <th>Production %</th>
+                            <th>Talk Time</th>
+                            <th>Productivity</th>
+                            <th>Rev Per Hr</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="mega-menu.js"></script>
+    <script src="sales-report-weekly.js"></script>
+</body>
+</html>

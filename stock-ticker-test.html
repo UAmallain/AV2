@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Stock Ticker Test - Debugging</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        /* Working Stock Ticker */
+        .ticker-container {
+            background: #1e293b;
+            color: white;
+            height: 40px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            border-bottom: 2px solid #dc2626;
+        }
+        
+        .ticker-label {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #dc2626;
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 10;
+        }
+        
+        .ticker-track {
+            margin-left: 140px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ticker-content {
+            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            align-items: center;
+            animation: scroll 30s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+        
+        .ticker-item-label {
+            color: #94a3b8;
+            margin-right: 8px;
+        }
+        
+        .ticker-item-value {
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .ticker-item-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-item-change.positive {
+            color: #10b981;
+        }
+        
+        .ticker-item-change.negative {
+            color: #ef4444;
+        }
+        
+        .ticker-item-change svg {
+            width: 14px;
+            height: 14px;
+            margin-right: 2px;
+        }
+        
+        /* Pause on hover */
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+        
+        /* Debug info */
+        .debug-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .debug-info h3 {
+            margin-top: 0;
+        }
+        
+        .debug-info pre {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stock Ticker Scrolling Test</h1>
+    
+    <h2>Working Ticker Example:</h2>
+    <div class="ticker-container">
+        <div class="ticker-label">LIVE STATS</div>
+        <div class="ticker-track">
+            <div class="ticker-content" id="tickerContent">
+                <!-- Content will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Debug Controls:</h3>
+        <button onclick="testAnimation()">Test Animation</button>
+        <button onclick="restartAnimation()">Restart Animation</button>
+        <button onclick="showDebugInfo()">Show Debug Info</button>
+        <button onclick="addMoreItems()">Add More Items</button>
+        
+        <div id="debugOutput"></div>
+    </div>
+    
+    <h2>Alternative Ticker (JavaScript-based):</h2>
+    <div class="ticker-container">
+        <div class="ticker-label">JS SCROLL</div>
+        <div class="ticker-track">
+            <div class="ticker-content" id="jsTickerContent" style="animation: none;">
+                <!-- Content for JS-based scrolling -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ticker data
+        const tickerData = [
+            { label: 'Daily Sales', value: '$145,287', change: 12.5, positive: true },
+            { label: 'Weekly Sales', value: '$892,451', change: 8.3, positive: true },
+            { label: 'Agents Online', value: '127', change: -5, positive: false },
+            { label: 'Avg Productivity', value: '78.4%', change: 2.1, positive: true },
+            { label: 'Top Zone', value: 'Atlantic', change: 0, positive: true },
+            { label: 'Credit Cards', value: '342', change: 15.7, positive: true },
+            { label: 'Conversion Rate', value: '23.8%', change: -1.2, positive: false },
+            { label: 'Total Calls', value: '8,451', change: 9.8, positive: true }
+        ];
+
+        // Initialize ticker
+        function initializeTicker() {
+            const tickerContent = document.getElementById('tickerContent');
+            const jsTickerContent = document.getElementById('jsTickerContent');
+            let tickerHTML = '';
+            
+            // Create ticker items
+            tickerData.forEach(item => {
+                const changeClass = item.positive ? 'positive' : 'negative';
+                const arrow = item.positive ? 
+                    '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"/></svg>' : 
+                    '<svg fill="currentColor" viewBox="0 0 20 20"><path d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z"/></svg>';
+                
+                tickerHTML += `
+                    <div class="ticker-item">
+                        <span class="ticker-item-label">${item.label}:</span>
+                        <span class="ticker-item-value">${item.value}</span>
+                        ${item.change !== 0 ? `
+                            <span class="ticker-item-change ${changeClass}">
+                                ${arrow}
+                                ${Math.abs(item.change)}%
+                            </span>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            // Set content for both tickers
+            tickerContent.innerHTML = tickerHTML;
+            jsTickerContent.innerHTML = tickerHTML + tickerHTML; // Duplicate for seamless loop
+            
+            // Start JavaScript-based animation
+            startJsAnimation();
+        }
+
+        // JavaScript-based scrolling
+        let scrollPosition = 0;
+        let animationId;
+        
+        function startJsAnimation() {
+            const jsTickerContent = document.getElementById('jsTickerContent');
+            const contentWidth = jsTickerContent.scrollWidth / 2; // Half because we duplicated
+            
+            function animate() {
+                scrollPosition -= 1; // Speed in pixels per frame
+                
+                if (Math.abs(scrollPosition) >= contentWidth) {
+                    scrollPosition = 0;
+                }
+                
+                jsTickerContent.style.transform = `translateX(${scrollPosition}px)`;
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+
+        // Debug functions
+        function testAnimation() {
+            const tickerContent = document.getElementById('tickerContent');
+            tickerContent.style.animation = 'none';
+            setTimeout(() => {
+                tickerContent.style.animation = 'scroll 5s linear infinite';
+            }, 10);
+        }
+        
+        function restartAnimation() {
+            const tickerContent = document.getElementById('tickerContent');
+            tickerContent.style.animation = 'none';
+            tickerContent.offsetHeight; // Trigger reflow
+            tickerContent.style.animation = 'scroll 30s linear infinite';
+        }
+        
+        function showDebugInfo() {
+            const tickerContent = document.getElementById('tickerContent');
+            const debugOutput = document.getElementById('debugOutput');
+            const computed = window.getComputedStyle(tickerContent);
+            
+            debugOutput.innerHTML = `
+                <pre>
+Ticker Content Width: ${tickerContent.scrollWidth}px
+Container Width: ${tickerContent.parentElement.offsetWidth}px
+Animation: ${computed.animation}
+Transform: ${computed.transform}
+Position: ${computed.position}
+                </pre>
+            `;
+        }
+        
+        function addMoreItems() {
+            tickerData.push(
+                { label: 'Test Metric', value: Math.floor(Math.random() * 1000), change: (Math.random() * 10 - 5).toFixed(1), positive: Math.random() > 0.5 }
+            );
+            initializeTicker();
+        }
+
+        // Initialize on load
+        initializeTicker();
+    </script>
+</body>
+</html>

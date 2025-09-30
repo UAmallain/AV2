@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - Agent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <style>
+        /* Container layout */
+        .publications-container {
+            display: flex;
+            height: calc(100vh - 60px);
+            background-color: #f3f4f6;
+        }
+
+        /* Left panel - province/document selector */
+        .province-panel {
+            width: 300px;
+            background-color: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .province-panel.collapsed {
+            width: 60px;
+        }
+
+        /* Panel header */
+        .panel-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            background-color: white;
+            position: relative;
+        }
+
+        .panel-header h2 {
+            font-size: 1.25rem;
+            color: #1f2937;
+            margin: 0;
+            font-weight: 600;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .province-panel.collapsed .panel-header h2 {
+            opacity: 0;
+        }
+
+        /* Toggle button */
+        .panel-toggle {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel-toggle:hover {
+            background-color: #2563eb;
+        }
+
+        .panel-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .province-panel.collapsed .panel-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        /* Province sections */
+        .province-section {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .province-header {
+            padding: 1rem 1.5rem;
+            background-color: #f9fafb;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .province-header:hover {
+            background-color: #e5e7eb;
+        }
+
+        .province-header.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .province-arrow {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.2s;
+            fill: currentColor;
+        }
+
+        .province-section.expanded .province-arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Document list */
+        .document-list {
+            display: none;
+            background-color: white;
+            padding: 0.5rem 0;
+        }
+
+        .province-section.expanded .document-list {
+            display: block;
+        }
+
+        .document-item {
+            padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .document-item:hover {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .document-item.active {
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .document-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Campaign items with submenus */
+        .campaign-item {
+            padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #4b5563;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .campaign-item:hover {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .campaign-item.has-submenu {
+            position: relative;
+        }
+
+        .campaign-item.expanded {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+
+        .campaign-submenu {
+            background-color: #f9fafb;
+            padding-left: 1rem;
+        }
+
+        .submenu-item {
+            padding: 0.5rem 1.5rem 0.5rem 3.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.825rem;
+        }
+
+        .submenu-item:hover {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .document-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Collapsed state styles */
+        .province-panel.collapsed .province-header,
+        .province-panel.collapsed .document-list {
+            display: none;
+        }
+
+        /* Content area */
+        .content-area {
+            flex: 1;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header {
+            padding: 2rem;
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-header h1 {
+            font-size: 1.875rem;
+            color: #1f2937;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+
+        .content-header p {
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .content-header p:empty {
+            display: none;
+        }
+
+        /* Document viewer */
+        .document-viewer {
+            flex: 1;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        .document-frame {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Empty state */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #9ca3af;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            fill: #e5e7eb;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .publications-container {
+                flex-direction: column;
+            }
+
+            .province-panel {
+                width: 100%;
+                height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .province-panel.collapsed {
+                height: 60px;
+            }
+
+            .panel-toggle {
+                top: auto;
+                bottom: 10px;
+                right: 10px;
+                transform: none;
+                width: 32px;
+                height: 32px;
+                border-radius: 6px;
+            }
+
+            .panel-toggle svg {
+                transform: rotate(90deg);
+            }
+
+            .province-panel.collapsed .panel-toggle svg {
+                transform: rotate(-90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mega Menu Container -->
+    <div id="mega-menu-container"></div>
+
+    <!-- Main Content -->
+    <main class="publications-container">
+        <!-- Left Panel - Province/Document Selector -->
+        <aside class="province-panel" id="provincePanel">
+            <div class="panel-header">
+                <h2>Publications</h2>
+                <button class="panel-toggle" id="panelToggle" title="Toggle panel">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Province sections will be dynamically loaded here -->
+            <div id="provinceList"></div>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content-area">
+            <div class="content-header">
+                <h1 id="documentTitle">Publications</h1>
+                <p id="documentDescription">Select a publication from the left panel to view</p>
+            </div>
+            
+            <div class="document-viewer">
+                <div id="documentContent" class="empty-state">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    <h3>No Document Selected</h3>
+                    <p>Select a publication to view its content</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="mega-menu.js"></script>
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="publications-modern-enhanced.js"></script>
+</body>
+</html>

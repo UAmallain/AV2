@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Client Sites - Agent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <style>
+        .client-sites-section {
+            padding: 2rem 0 4rem;
+        }
+        
+        .client-sites-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .client-sites-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .client-sites-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        
+        .region-section {
+            background-color: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .region-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .region-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        
+        .client-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border: 1px solid transparent;
+        }
+        
+        .client-link:hover {
+            background-color: var(--bg-primary);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .client-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .client-name {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .client-link:hover .client-name {
+            color: var(--primary-color);
+        }
+        
+        /* Special styling for National section */
+        .national-section {
+            background-color: #f8f9ff;
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .client-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .client-sites-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu container - will be populated by JavaScript -->
+    <div id="mega-menu-container"></div>
+
+    <main class="main-content">
+        <section class="client-sites-section">
+            <div class="container">
+                <div class="client-sites-header">
+                    <h2>Client Sites</h2>
+                    <p>Access our partner and client organization websites</p>
+                </div>
+
+                <!-- National Organizations -->
+                <div class="region-section national-section">
+                    <div class="region-header">
+                        <h3>National Organizations</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="https://woundedwarriors.ca/" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span class="client-name">Wounded Warriors</span>
+                        </a>
+                        <a href="https://militarysupport.ca/" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">Military Support Publications</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- New Brunswick -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>New Brunswick</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.policenb.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="client-name">New Brunswick Police Association</span>
+                        </a>
+                        <a href="http://nb.legion.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">NB Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                        <a href="http://www.nbafc.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 1-4.5 2.986-6C14 5.5 16 8 16 8s1.657-1.343 3.657-3.343A8 8 0 0117.657 18.657z"></path>
+                            </svg>
+                            <span class="client-name">New Brunswick Fire Chiefs Association</span>
+                        </a>
+                        <a href="http://cmhanb.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span class="client-name">Canadian Mental Health Association of New Brunswick</span>
+                        </a>
+                        <a href="http://www.cpanb-apcnb.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span class="client-name">Crime Prevention Association of New Brunswick</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nova Scotia -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Nova Scotia</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.ns.legion.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">NS Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                        <a href="http://www.feednovascotia.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                            </svg>
+                            <span class="client-name">Feed Nova Scotia</span>
+                        </a>
+                        <a href="http://www.sarnovascotia.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            <span class="client-name">Nova Scotia Ground Search & Rescue</span>
+                        </a>
+                        <a href="http://crimestoppers.ns.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span class="client-name">Nova Scotia Crimestoppers</span>
+                        </a>
+                        <a href="http://www.pansguide.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            <span class="client-name">pansguide.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Newfoundland & Labrador -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Newfoundland & Labrador</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.legionnl.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">NL Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                        <a href="http://www.stjohnsregatta.org" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                            <span class="client-name">Royal St. John's Regatta</span>
+                        </a>
+                        <a href="http://www.rnca.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="client-name">Royal NL Constabulary Association</span>
+                        </a>
+                        <a href="http://www.ccpanl.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span class="client-name">Citizen's Crime Prevention Assoc. of NL</span>
+                        </a>
+                        <a href="http://www.sjffa.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 1-4.5 2.986-6C14 5.5 16 8 16 8s1.657-1.343 3.657-3.343A8 8 0 0117.657 18.657z"></path>
+                            </svg>
+                            <span class="client-name">St. John's Fire Fighters Association</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prince Edward Island -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Prince Edward Island</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.peilegion.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">PEI Legion</span>
+                        </a>
+                        <a href="http://www.peipolice.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="client-name">PEI Police</span>
+                        </a>
+                        <a href="http://www.charlottetownpolice.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="client-name">Charlottetown Police</span>
+                        </a>
+                        <a href="http://www.peicrimestoppers.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span class="client-name">PEI Crime Stoppers</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Western Provinces -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>British Columbia</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.legionbcyukon.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">BC Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Saskatchewan</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.sasklegion.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">SK Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                        <a href="https://saskpolice.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="client-name">Saskatchewan Police Association</span>
+                        </a>
+                        <a href="http://www.reginacrimestoppers.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            <span class="client-name">Regina Crime Stoppers</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Alberta</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.abnwtlegion.com" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">AB Provincial Command - The Royal Canadian Legion</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Manitoba</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="https://mbnwo.legion.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">MB NW Ontario Command - The Royal Canadian Legion</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Ontario</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.on.legion.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">Ontario Command - The Royal Canadian Legion</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Other Resources -->
+                <div class="region-section">
+                    <div class="region-header">
+                        <h3>Other Resources</h3>
+                    </div>
+                    <div class="client-grid">
+                        <a href="http://www.veterans.gc.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span class="client-name">Veterans Affairs Canada</span>
+                        </a>
+                        <a href="https://www.cbc.ca/news" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                            </svg>
+                            <span class="client-name">CBC News</span>
+                        </a>
+                        <a href="https://www.ctvnews.ca" class="client-link" target="_blank">
+                            <svg class="client-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                            </svg>
+                            <span class="client-name">CTV News</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+</body>
+</html>

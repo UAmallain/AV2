@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Credit Card Report - Agent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <style>
+        /* Additional CC Report specific styles */
+        .report-summary {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: space-between;
+        }
+        
+        /* Give more space to Total Sales card (first card) */
+        .summary-card:nth-child(1) {
+            flex: 1.5;
+            min-width: 220px;
+        }
+        
+        /* Make the narrow cards even narrower (cards 2, 3, 4) */
+        .summary-card.narrow {
+            flex: 0.7;
+            min-width: 100px;
+        }
+        
+        /* Average Sale card (last card) gets standard width */
+        .summary-card:nth-child(5) {
+            flex: 1;
+            min-width: 160px;
+        }
+        
+        /* Ensure percentage column is right-aligned */
+        .sales-table th:nth-child(5),
+        .sales-table td:nth-child(5) {
+            text-align: right;
+        }
+        
+        /* Ensure average column is right-aligned */
+        .sales-table th:nth-child(6),
+        .sales-table td:nth-child(6) {
+            text-align: right;
+        }
+        
+        /* Ensure total column is right-aligned */
+        .sales-table th:nth-child(7),
+        .sales-table td:nth-child(7) {
+            text-align: right;
+        }
+        
+        /* Style for summary card small text to match sales report */
+        .summary-card small {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.65em;
+            color: #666;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: clip;
+        }
+        
+        /* Adjust summary value size to accommodate split values */
+        .summary-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        
+        /* Smaller font for narrow cards to fit better */
+        .summary-card.narrow .summary-value {
+            font-size: 1.25rem;
+        }
+        
+        .summary-card.narrow h4 {
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .summary-card small {
+                font-size: 0.6em;
+            }
+            
+            .summary-value {
+                font-size: 1.3rem;
+            }
+            
+            .summary-card.narrow .summary-value {
+                font-size: 1.15rem;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .summary-card small {
+                font-size: 0.55em;
+            }
+            
+            .summary-value {
+                font-size: 1.2rem;
+            }
+            
+            .summary-card.narrow .summary-value {
+                font-size: 1.1rem;
+            }
+            
+            /* Stack cards on smaller screens */
+            .report-summary {
+                flex-wrap: wrap;
+            }
+            
+            .summary-card {
+                flex: 1 1 calc(50% - 0.5rem);
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu container - will be populated by JavaScript -->
+    <div id="mega-menu-container"></div>
+
+    <main class="main-content">
+        <section class="sales-report-section">
+            <div class="container">
+                <div class="report-header">
+                    <h2>Credit Card Report</h2>
+                    <div class="report-controls">
+                        <div class="date-display">
+                            <span class="label">Report Date:</span>
+                            <span id="reportDate" class="value"></span>
+                        </div>
+                        <button class="btn btn-primary" onclick="refreshReport()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                <path d="M21 12c0 1.5-4 6-9 6s-9-4.5-9-6"/>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="report-summary">
+                    <div class="summary-card">
+                        <h4>Total Sales</h4>
+                        <p class="summary-value" id="totalSales">$0</p>
+                    </div>
+                    <div class="summary-card narrow">
+                        <h4>Total Count</h4>
+                        <p class="summary-value" id="totalCount">0</p>
+                    </div>
+                    <div class="summary-card narrow">
+                        <h4>Active Agents</h4>
+                        <p class="summary-value" id="activeAgents">0</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Avg % CC</h4>
+                        <p class="summary-value" id="avgCCPercent">0%</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Sale</h4>
+                        <p class="summary-value" id="avgSale">$0</p>
+                    </div>
+                </div>
+
+                <div class="report-table-container">
+                    <table class="sales-table" id="salesTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Emp ID</th>
+                                <th>Employee Name</th>
+                                <th>Count</th>
+                                <th>% CC #</th>
+                                <th>% CC $</th>
+                                <th>Average $</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <!-- Sales data will be inserted here -->
+                        </tbody>
+                    </table>
+                    <div class="loading-indicator" id="loadingIndicator">
+                        <div class="spinner"></div>
+                        <p>Loading credit card data...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+    <script src="cc-report.js"></script>
+</body>
+</html>

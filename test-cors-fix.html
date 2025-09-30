@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Test CORS Fix</title>
+</head>
+<body>
+    <h1>Testing API Access</h1>
+    <div id="results"></div>
+    
+    <script>
+        async function testApiAccess() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Testing API access...</p>';
+            
+            try {
+                // Test 1: Try the proxy
+                resultsDiv.innerHTML += '<h2>Test 1: Using Proxy</h2>';
+                const proxyUrl = '/api-proxy.asp?endpoint=' + encodeURIComponent('teamsales/sales?zone=A&period=weekly');
+                resultsDiv.innerHTML += `<p>Proxy URL: ${proxyUrl}</p>`;
+                
+                const proxyResponse = await fetch(proxyUrl);
+                resultsDiv.innerHTML += `<p>Proxy Status: ${proxyResponse.status}</p>`;
+                
+                if (proxyResponse.ok) {
+                    const data = await proxyResponse.json();
+                    resultsDiv.innerHTML += '<p style="color: green;">✓ Proxy works!</p>';
+                    resultsDiv.innerHTML += `<pre>${JSON.stringify(data, null, 2).substring(0, 500)}...</pre>`;
+                } else {
+                    resultsDiv.innerHTML += '<p style="color: red;">✗ Proxy failed</p>';
+                }
+            } catch (error) {
+                resultsDiv.innerHTML += `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+            
+            // Test 2: Try direct access (will fail due to CORS)
+            try {
+                resultsDiv.innerHTML += '<h2>Test 2: Direct Access (Expected to fail)</h2>';
+                const directUrl = 'http://10.100.100.105:5000/api/teamsales/sales?zone=A&period=weekly';
+                resultsDiv.innerHTML += `<p>Direct URL: ${directUrl}</p>`;
+                
+                const directResponse = await fetch(directUrl);
+                resultsDiv.innerHTML += '<p style="color: green;">✓ Direct access works!</p>';
+            } catch (error) {
+                resultsDiv.innerHTML += `<p style="color: orange;">✗ Direct access failed (expected): ${error.message}</p>`;
+            }
+        }
+        
+        // Run test on page load
+        testApiAccess();
+    </script>
+</body>
+</html>

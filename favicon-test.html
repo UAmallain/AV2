@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Test - Agent Portal</title>
+    
+    <!-- Favicon options - choose one set -->
+    
+    <!-- Option 1: Agent/Headset themed icon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Option 2: Simple "A" logo (uncomment to use) -->
+    <!-- <link rel="icon" type="image/svg+xml" href="favicon-simple.svg"> -->
+    
+    <!-- For older browsers, you can also add PNG versions -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f3f4f6;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1e293b;
+            margin-top: 0;
+        }
+        
+        .icon-preview {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .icon-box {
+            text-align: center;
+        }
+        
+        .icon-box img,
+        .icon-box svg {
+            width: 64px;
+            height: 64px;
+            display: block;
+            margin: 0 auto 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 8px;
+            background: white;
+        }
+        
+        .icon-box.dark {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .icon-box.dark p {
+            color: white;
+        }
+        
+        code {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 4px;
+            display: block;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+        
+        .note {
+            background: #eff6ff;
+            border: 1px solid #3b82f6;
+            padding: 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Agent Portal Favicon Options</h1>
+        
+        <div class="note">
+            <strong>Note:</strong> Check your browser tab to see the favicon in action!
+        </div>
+        
+        <h2>Icon Previews</h2>
+        
+        <div class="icon-preview">
+            <div class="icon-box">
+                <img src="favicon.svg" alt="Agent themed icon">
+                <p><strong>Option 1:</strong><br>Agent/Headset Theme</p>
+            </div>
+            
+            <div class="icon-box">
+                <img src="favicon-simple.svg" alt="Simple A logo">
+                <p><strong>Option 2:</strong><br>Simple "A" Logo</p>
+            </div>
+            
+            <div class="icon-box dark">
+                <img src="favicon.svg" alt="Agent icon on dark">
+                <p>On Dark Background</p>
+            </div>
+            
+            <div class="icon-box dark">
+                <img src="favicon-simple.svg" alt="Simple icon on dark">
+                <p>On Dark Background</p>
+            </div>
+        </div>
+        
+        <h2>Implementation</h2>
+        
+        <p>Add this to the <code>&lt;head&gt;</code> section of your HTML files:</p>
+        
+        <code>&lt;!-- SVG favicon (modern browsers) --&gt;
+&lt;link rel="icon" type="image/svg+xml" href="favicon.svg"&gt;
+
+&lt;!-- PNG fallback for older browsers --&gt;
+&lt;link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"&gt;
+
+&lt;!-- Apple devices --&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"&gt;</code>
+        
+        <h2>Design Elements</h2>
+        
+        <ul>
+            <li><strong>Colors:</strong> Matches the site's color scheme (#1e293b, #3b82f6, #dc2626)</li>
+            <li><strong>Style:</strong> Professional, modern, clean</li>
+            <li><strong>Theme:</strong> Agent portal with headset icon or stylized "A"</li>
+            <li><strong>Format:</strong> SVG for scalability, with PNG fallbacks available</li>
+        </ul>
+        
+        <h2>Browser Compatibility</h2>
+        
+        <p>The SVG favicon works in all modern browsers. For older browsers or specific requirements:</p>
+        
+        <ul>
+            <li>Generate PNG versions at 16x16, 32x32, and 180x180 pixels</li>
+            <li>Create an ICO file containing multiple sizes</li>
+            <li>Use online converters or tools like ImageMagick to convert SVG to PNG/ICO</li>
+        </ul>
+    </div>
+</body>
+</html>

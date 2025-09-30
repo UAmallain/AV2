@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Favicon to ICO Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1e293b;
+            margin-top: 0;
+        }
+        
+        .canvas-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .canvas-box {
+            text-align: center;
+        }
+        
+        canvas {
+            border: 1px solid #ddd;
+            background: white;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #2563eb;
+        }
+        
+        .instructions {
+            background: #eff6ff;
+            border: 1px solid #3b82f6;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .option {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 4px;
+        }
+        
+        .option h3 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+        
+        code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Convert Favicon to ICO Format</h1>
+        
+        <div class="instructions">
+            <strong>Instructions:</strong> Click a button below to render the favicon at different sizes, 
+            then right-click each canvas to save as PNG. Use an online ICO converter to combine them.
+        </div>
+        
+        <div class="option">
+            <h3>Option 1: Agent/Headset Icon</h3>
+            <button onclick="renderIcon('agent')">Generate Agent Icon PNGs</button>
+            <div id="agent-canvases" class="canvas-container" style="display: none;">
+                <div class="canvas-box">
+                    <canvas id="agent-16" width="16" height="16"></canvas>
+                    <small>16x16</small>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="agent-32" width="32" height="32"></canvas>
+                    <small>32x32</small>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="agent-48" width="48" height="48"></canvas>
+                    <small>48x48</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="option">
+            <h3>Option 2: Simple "A" Logo</h3>
+            <button onclick="renderIcon('simple')">Generate Simple Icon PNGs</button>
+            <div id="simple-canvases" class="canvas-container" style="display: none;">
+                <div class="canvas-box">
+                    <canvas id="simple-16" width="16" height="16"></canvas>
+                    <small>16x16</small>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="simple-32" width="32" height="32"></canvas>
+                    <small>32x32</small>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="simple-48" width="48" height="48"></canvas>
+                    <small>48x48</small>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Method 1: Manual ICO Creation</h2>
+        <ol>
+            <li>Click the button above to generate PNG images</li>
+            <li>Right-click each canvas and "Save image as..." to save the PNGs</li>
+            <li>Go to <a href="https://www.icoconverter.com/" target="_blank">ICO Converter</a> or <a href="https://convertio.co/png-ico/" target="_blank">Convertio</a></li>
+            <li>Upload all three PNG files</li>
+            <li>Convert and download the ICO file</li>
+        </ol>
+        
+        <h2>Method 2: Command Line (if available)</h2>
+        <p>If you have ImageMagick installed:</p>
+        <code>convert favicon.svg -resize 16x16 favicon-16.png<br>
+convert favicon.svg -resize 32x32 favicon-32.png<br>
+convert favicon.svg -resize 48x48 favicon-48.png<br>
+convert favicon-16.png favicon-32.png favicon-48.png favicon.ico</code>
+        
+        <h2>Method 3: Use the Test ICO</h2>
+        <button onclick="downloadTestICO()">Download Test favicon.ico</button>
+        <p><small>This generates a simple colored square ICO for testing purposes</small></p>
+    </div>
+    
+    <script>
+        function renderIcon(type) {
+            const sizes = [16, 32, 48];
+            document.getElementById(`${type}-canvases`).style.display = 'flex';
+            
+            sizes.forEach(size => {
+                const canvas = document.getElementById(`${type}-${size}`);
+                const ctx = canvas.getContext('2d');
+                
+                if (type === 'agent') {
+                    drawAgentIcon(ctx, size);
+                } else {
+                    drawSimpleIcon(ctx, size);
+                }
+            });
+        }
+        
+        function drawAgentIcon(ctx, size) {
+            const scale = size / 32;
+            ctx.scale(scale, scale);
+            
+            // Background Circle
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(16, 16, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Inner Circle
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.arc(16, 16, 13, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Letter A
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(11, 22);
+            ctx.lineTo(16, 10);
+            ctx.lineTo(21, 22);
+            ctx.moveTo(12.5, 18.5);
+            ctx.lineTo(19.5, 18.5);
+            ctx.stroke();
+            
+            // Headset
+            ctx.fillStyle = '#dc2626';
+            ctx.globalAlpha = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(16, 8);
+            ctx.bezierCurveTo(12, 8, 9, 11, 9, 15);
+            ctx.lineTo(9, 16);
+            ctx.bezierCurveTo(9, 17, 10, 18, 11, 18);
+            ctx.lineTo(11, 15);
+            ctx.bezierCurveTo(11, 12, 13, 10, 16, 10);
+            ctx.bezierCurveTo(19, 10, 21, 12, 21, 15);
+            ctx.lineTo(21, 18);
+            ctx.bezierCurveTo(22, 18, 23, 17, 23, 16);
+            ctx.lineTo(23, 15);
+            ctx.bezierCurveTo(23, 11, 20, 8, 16, 8);
+            ctx.fill();
+            
+            // Headset dots
+            ctx.beginPath();
+            ctx.arc(11, 17, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(21, 17, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+        
+        function drawSimpleIcon(ctx, size) {
+            const scale = size / 32;
+            ctx.scale(scale, scale);
+            
+            // Background
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 0, 32, 32);
+            
+            // Letter A
+            ctx.fillStyle = '#3b82f6';
+            ctx.beginPath();
+            ctx.moveTo(16, 6);
+            ctx.lineTo(8, 26);
+            ctx.lineTo(12, 26);
+            ctx.lineTo(13.5, 21);
+            ctx.lineTo(18.5, 21);
+            ctx.lineTo(20, 26);
+            ctx.lineTo(24, 26);
+            ctx.lineTo(16, 6);
+            ctx.closePath();
+            ctx.fill();
+            
+            // A hole
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.moveTo(14.5, 17);
+            ctx.lineTo(16, 12);
+            ctx.lineTo(17.5, 17);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Red accent bar
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(8, 24, 16, 2);
+            
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+        
+        function downloadTestICO() {
+            // Create a simple test ICO
+            const canvas = document.createElement('canvas');
+            canvas.width = 16;
+            canvas.height = 16;
+            const ctx = canvas.getContext('2d');
+            
+            // Draw a simple icon
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 0, 16, 16);
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('A', 8, 8);
+            
+            // Convert to blob and download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'favicon-test.png';
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                alert('Downloaded as PNG. Use an online converter to convert to ICO format.');
+            });
+        }
+    </script>
+</body>
+</html>

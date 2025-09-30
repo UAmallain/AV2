@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Example Page with Ticker - Agent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <link rel="stylesheet" href="modern/css/styles.css">
+    <link rel="stylesheet" href="modern/css/responsive.css">
+</head>
+<body>
+    <!-- Menu container - will be populated by JavaScript -->
+    <div id="mega-menu-container"></div>
+    
+    <!-- The ticker will be automatically inserted here by ticker.js -->
+
+    <main class="main-content">
+        <section class="content-section">
+            <div class="container">
+                <h1>Example Page with Live Stats Ticker</h1>
+                <p>This page demonstrates how to include both the mega menu and the live stats ticker.</p>
+                
+                <h2>How to add the ticker to any page:</h2>
+                <ol>
+                    <li>Include the required scripts before the closing &lt;/body&gt; tag:
+                        <pre>
+&lt;script src="api-config.js"&gt;&lt;/script&gt;
+&lt;script src="mega-menu.js"&gt;&lt;/script&gt;
+&lt;script src="ticker.js"&gt;&lt;/script&gt;
+                        </pre>
+                    </li>
+                    <li>Make sure the page has the mega-menu-container div:
+                        <pre>
+&lt;div id="mega-menu-container"&gt;&lt;/div&gt;
+                        </pre>
+                    </li>
+                    <li>The ticker will automatically be inserted after the mega menu!</li>
+                </ol>
+                
+                <h2>Features of the ticker:</h2>
+                <ul>
+                    <li>Starts with slow scrolling speed</li>
+                    <li>Speeds up 4x when you hover over it</li>
+                    <li>Combines multiple record holders into comma-separated names</li>
+                    <li>Maintains consistent speed using frame-rate independent animation</li>
+                    <li>Automatically refreshes data after each complete scroll</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+</body>
+</html>

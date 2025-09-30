@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Menu Verification</title>
+</head>
+<body>
+    <h1>Menu Template Verification</h1>
+    <pre id="content"></pre>
+    
+    <script>
+        fetch('mega-menu-template.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('content').textContent = html;
+                
+                // Check for publications-modern reference
+                if (html.includes('publications-modern.html')) {
+                    document.body.style.backgroundColor = '#ffcccc';
+                    alert('ERROR: mega-menu-template.html still contains reference to publications-modern.html');
+                } else if (html.includes('publications.html')) {
+                    document.body.style.backgroundColor = '#ccffcc';
+                    alert('SUCCESS: mega-menu-template.html correctly references publications.html');
+                } else {
+                    document.body.style.backgroundColor = '#ffffcc';
+                    alert('WARNING: No publications link found in mega-menu-template.html');
+                }
+            })
+            .catch(error => {
+                document.getElementById('content').textContent = 'Error loading mega-menu-template.html: ' + error;
+            });
+    </script>
+</body>
+</html>

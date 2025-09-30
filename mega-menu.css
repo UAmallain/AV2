@@ -1,0 +1,976 @@
+/* CSS Variables matching modern design */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #64748b;
+    --secondary-hover: #475569;
+    --success-color: #16a34a;
+    --danger-color: #dc2626;
+    --warning-color: #f59e0b;
+    --info-color: #0891b2;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-light: #94a3b8;
+    
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-dark: #1e293b;
+    
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 300ms ease-in-out;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Header Styles */
+.site-header {
+    background-color: var(--bg-primary);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo a:hover h1 {
+    color: var(--primary-hover);
+}
+
+/* Mega Menu Container */
+.mega-menu-container {
+    flex: 1;
+    margin: 0 2rem;
+}
+
+.mega-menu-wrapper {
+    position: relative;
+}
+
+/* Main Menu */
+.mega-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-item > a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: all var(--transition-fast);
+    display: block;
+    position: relative;
+}
+
+.menu-item > a:hover,
+.menu-item.active > a {
+    color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Active/hover indicator */
+.menu-item > a::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: all var(--transition-fast);
+}
+
+.menu-item:hover > a::after,
+.menu-item.active > a::after {
+    height: 3px;
+    background-color: var(--primary-hover);
+}
+
+/* Mega Menu Content */
+.mega-menu-content {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 0;
+    background-color: var(--bg-primary);
+    min-width: 300px;
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--transition-base);
+}
+
+.mega-menu-content.large {
+    min-width: 600px;
+}
+
+@media (min-width: 769px) {
+    .menu-item:hover .mega-menu-content,
+    .menu-item.hover .mega-menu-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mega Menu Row and Columns */
+.mega-menu-row {
+    display: flex;
+    padding: 2rem;
+    gap: 3rem;
+}
+
+.mega-menu-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.mega-menu-col h3 {
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Menu Lists */
+.mega-menu-list {
+    list-style: none;
+}
+
+.mega-menu-list li {
+    margin-bottom: 0.5rem;
+}
+
+.mega-menu-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    display: block;
+    padding: 0.375rem 0;
+    transition: all var(--transition-fast);
+}
+
+.mega-menu-list a:hover {
+    color: var(--primary-color);
+    transform: translateX(4px);
+}
+
+/* Submenu within mega menu */
+.has-submenu {
+    position: relative;
+}
+
+.submenu-list {
+    list-style: none;
+    margin-left: 1rem;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-color);
+}
+
+.submenu-list li {
+    margin-bottom: 0.375rem;
+}
+
+.submenu-list a {
+    font-size: 0.8125rem;
+    color: var(--text-light);
+}
+
+.submenu-list a:hover {
+    color: var(--primary-color);
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: var(--transition-fast);
+}
+
+/* Mobile Menu Active State */
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Sales Report Section */
+.sales-report-section {
+    padding: 2rem 0 4rem;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.report-header h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.report-controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.date-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.date-display .label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.date-display .value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Report Summary Cards */
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--primary-color);
+}
+
+.summary-card h4 {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.summary-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Sales Table */
+.report-table-container {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sales-table thead {
+    background-color: var(--bg-secondary);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.sales-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.sales-table th:last-child,
+.sales-table td:last-child {
+    text-align: right;
+}
+
+.sales-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-fast);
+}
+
+.sales-table tbody tr:hover {
+    background-color: var(--bg-secondary);
+}
+
+.sales-table td {
+    padding: 0.875rem 1rem;
+    color: var(--text-secondary);
+}
+
+/* Tier Headers */
+.tier-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.tier-header:hover {
+    background-color: white !important;
+    color: var(--primary-color);
+}
+
+.tier-header td {
+    color: inherit;
+    padding: 0.75rem 1rem;
+    transition: color var(--transition-fast);
+}
+
+/* Team Headers */
+.team-header {
+    background-color: var(--bg-secondary);
+    font-weight: 500;
+}
+
+.team-header td {
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    padding-left: 2rem;
+}
+
+/* Subtotal Rows */
+.subtotal-row {
+    background-color: #fef3c7;
+    font-weight: 600;
+}
+
+.subtotal-row td {
+    color: var(--text-primary);
+}
+
+/* Grand Total Row */
+.grand-total {
+    background-color: var(--text-primary);
+    color: white;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+}
+
+.grand-total:hover {
+    background-color: white !important;
+    color: var(--text-primary);
+}
+
+.grand-total td {
+    color: inherit;
+    padding: 1rem;
+    border-top: 2px solid var(--primary-color);
+    transition: color var(--transition-fast);
+}
+
+/* Loading Indicator */
+.loading-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+}
+
+.loading-indicator.active {
+    display: block;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--bg-dark);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity var(--transition-fast);
+}
+
+.footer-nav a:hover {
+    opacity: 1;
+}
+
+/* Utility Classes */
+.mt-4 {
+    margin-top: 2rem;
+}
+
+/* Arrow indicator for items with mega menu */
+.has-mega-menu > a::before {
+    content: '';
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid var(--text-secondary);
+    transition: transform var(--transition-fast);
+    pointer-events: none;
+}
+
+.has-mega-menu:hover > a::before {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Ensure all menu items (including Client Sites and fenety.com) get proper styling */
+.mega-menu > .menu-item > a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: all var(--transition-fast);
+    display: block;
+    position: relative;
+}
+
+.mega-menu > .menu-item > a:hover {
+    color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Ensure hover underline works for all menu items */
+.mega-menu > .menu-item > a::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: all var(--transition-fast);
+}
+
+.mega-menu > .menu-item:hover > a::after {
+    height: 3px;
+    background-color: var(--primary-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Ensure UL mega-menu displays properly on mobile */
+    ul.mega-menu {
+        display: flex !important;
+    }
+    
+    .mega-menu-container {
+        margin: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 1001;
+        background-color: rgba(255, 0, 0, 0.1); /* Temporary red tint to see it */
+    }
+
+    ul.mega-menu,
+    .mega-menu {
+        display: flex !important;
+        position: fixed !important;
+        top: 60px !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: calc(100vh - 60px) !important;
+        background-color: #ffffff !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        overflow-y: auto !important;
+        transition: left 0.3s ease-in-out !important;
+        gap: 0 !important;
+        padding: 1rem 0 !important;
+        z-index: 1000 !important;
+    }
+
+    ul.mega-menu.active,
+    .mega-menu.active {
+        left: 0 !important;
+        transform: translateX(0) !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+        background-color: #f0f0f0 !important;
+    }
+
+    .menu-item {
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .menu-item > a {
+        padding: 1rem 1.5rem;
+        display: block;
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    
+    .has-mega-menu > a {
+        cursor: pointer;
+        pointer-events: auto;
+        background-color: rgba(0, 0, 255, 0.1); /* Temporary blue tint to verify clicks */
+    }
+    
+    .has-mega-menu > a:active {
+        background-color: rgba(255, 0, 0, 0.2); /* Red tint when clicked */
+    }
+
+    .menu-item > a::after {
+        display: none;
+    }
+
+    .has-mega-menu > a::before {
+        right: 1.5rem;
+        border-top-color: var(--text-secondary);
+        pointer-events: none;
+    }
+    
+    .has-mega-menu.active > a::before {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    /* Mobile mega menu content */
+    .mega-menu-content {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        box-shadow: none;
+        border-radius: 0;
+        background-color: var(--bg-secondary);
+        display: none;
+        margin: 0;
+    }
+
+    .menu-item.active .mega-menu-content,
+    .has-mega-menu.active .mega-menu-content {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .mega-menu-row {
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .mega-menu-col h3 {
+        color: var(--text-primary);
+        font-size: 0.8125rem;
+    }
+
+    .mega-menu-list a {
+        padding: 0.5rem 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    /* Sales Report Responsive */
+    .report-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .report-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sales-table {
+        font-size: 0.875rem;
+    }
+
+    .sales-table th,
+    .sales-table td {
+        padding: 0.5rem;
+    }
+
+    /* Hide rank column on small screens */
+    @media (max-width: 480px) {
+        .sales-table th:first-child,
+        .sales-table td:first-child {
+            display: none;
+        }
+
+        .report-summary {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+/* Accessibility */
+.menu-item > a:focus,
+.mega-menu-list a:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #64748b;
+        
+        --bg-primary: #1e293b;
+        --bg-secondary: #0f172a;
+        --bg-dark: #020617;
+        
+        --border-color: #334155;
+    }
+    
+    .site-header {
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .mega-menu-content {
+        border: 1px solid var(--border-color);
+    }
+}
+
+/* Custom hover fixes and color improvements */
+
+/* Fix hover issue - disable hover on header rows */
+.sales-table tbody tr.tier-header:hover,
+.sales-table tbody tr.team-header:hover,
+.sales-table tbody tr.tier-total:hover,
+.sales-table tbody tr.team-total:hover,
+.sales-table tbody tr.grand-total:hover {
+    background-color: inherit !important;
+}
+
+/* Ensure regular rows still have hover */
+.sales-table tbody tr:not(.tier-header):not(.team-header):not(.tier-total):not(.team-total):not(.grand-total):hover {
+    background-color: var(--bg-secondary);
+}
+
+/* Fix team header hover visibility */
+.team-header {
+    background-color: #e0e7ff !important; /* Light blue background */
+}
+
+.team-header td {
+    color: #1e40af !important; /* Dark blue text for contrast */
+    font-weight: 600;
+}
+
+/* Add spacing before grand total */
+.grand-total td {
+    padding-top: 2rem; /* Add extra padding to create space */
+}
+
+/* Update tier header for better contrast */
+.tier-header {
+    background-color: #3730a3; /* Darker blue */
+}
+
+/* Grand total with complementary color */
+.grand-total {
+    background-color: #4c1d95; /* Purple - complementary to blue */
+    color: white;
+}
+
+.grand-total td {
+    color: inherit;
+    font-weight: 700;
+    border-top: 2px solid var(--primary-color);
+    padding: 1rem; /* Reduced padding */
+}
+
+/* Tier and team totals with better styling */
+.tier-total {
+    background-color: #ddd6fe; /* Light purple */
+}
+
+.tier-total td {
+    color: #4c1d95;
+    font-weight: 600;
+}
+
+/* Visual break after tier total */
+.tier-break {
+    height: 0;
+    border: 0;
+    border-top: 8px solid var(--primary-color);
+    margin: 0;
+}
+
+.tier-break td {
+    padding: 0;
+    height: 8px;
+    background-color: transparent;
+}
+
+.team-total {
+    background-color: #fef3c7; /* Light yellow/amber */
+}
+
+.team-total td {
+    color: #92400e;
+    font-weight: 600;
+}
+
+/* Business/Residential Split Styling */
+.summary-card small {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.65em !important;
+    color: #666;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ensure text doesn't wrap by reducing font size for larger values */
+.summary-value {
+    font-size: 1.5rem; /* Reduced from 1.875rem */
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+/* Hover effects for summary cards */
+.summary-card {
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-left-color: var(--primary-hover);
+}
+
+/* Pulse animation on hover */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.summary-card:hover .summary-value {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Alternative: Slide effect for the border */
+.summary-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--primary-hover));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card:hover::before {
+    transform: scaleY(1);
+}
+
+/* Ensure small text stays readable on smaller screens */
+@media (max-width: 768px) {
+    .summary-card small {
+        font-size: 0.6em !important;
+    }
+    
+    .summary-value {
+        font-size: 1.25rem;
+    }
+}
+
+/* Average indicator arrows */
+.avg-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.avg-arrow {
+    font-size: 0.875em;
+    line-height: 1;
+}
+
+.avg-arrow.up {
+    color: #16a34a; /* Green for above average */
+}
+
+.avg-arrow.down {
+    color: #dc2626; /* Red for below average */
+}
+
+/* Ensure the average column is right-aligned like the total column */
+.sales-table th:nth-child(5),
+.sales-table td:nth-child(5) {
+    text-align: right;
+}

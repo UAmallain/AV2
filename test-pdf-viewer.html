@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>PDF Viewer Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #666;
+            margin-top: 0;
+        }
+        
+        .viewer-container {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            background: #f9f9f9;
+        }
+        
+        iframe, embed, object {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .button-group {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #2563eb;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .error {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            color: #c62828;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>PDF Viewer Test Page</h1>
+    
+    <div class="info">
+        <strong>Instructions:</strong> Click the buttons below to test different PDF viewing methods. 
+        Check if Adobe Reader plugin loads or if Chrome's built-in viewer is used.
+    </div>
+
+    <!-- Test with a sample PDF -->
+    <div class="test-section">
+        <h2>Test PDF: ABCL Ratesheet</h2>
+        <div class="button-group">
+            <button onclick="loadWithIframe()">Load with IFRAME</button>
+            <button onclick="loadWithEmbed()">Load with EMBED</button>
+            <button onclick="loadWithObject()">Load with OBJECT</button>
+            <button onclick="loadWithEmbedPlugin()">Load with EMBED (Adobe Plugin)</button>
+            <button onclick="clearViewer()">Clear</button>
+        </div>
+        
+        <div id="viewerInfo" class="info" style="display: none;">
+            <strong>Current Method:</strong> <span id="currentMethod"></span><br>
+            <strong>Code:</strong> <code id="currentCode"></code>
+        </div>
+        
+        <div id="viewerContainer" class="viewer-container">
+            <p style="text-align: center; padding-top: 250px; color: #999;">
+                Click a button above to load the PDF
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Test PDF path - adjust if needed
+        const pdfPath = 'docs/ratesheets/ABCL/Ratesheet.pdf';
+        
+        function updateInfo(method, code) {
+            document.getElementById('viewerInfo').style.display = 'block';
+            document.getElementById('currentMethod').textContent = method;
+            document.getElementById('currentCode').textContent = code;
+        }
+        
+        function loadWithIframe() {
+            const container = document.getElementById('viewerContainer');
+            const code = `<iframe src="${pdfPath}"></iframe>`;
+            container.innerHTML = code;
+            updateInfo('IFRAME (Browser default)', code);
+        }
+        
+        function loadWithEmbed() {
+            const container = document.getElementById('viewerContainer');
+            const code = `<embed src="${pdfPath}" type="application/pdf" />`;
+            container.innerHTML = code;
+            updateInfo('EMBED with type="application/pdf"', code);
+        }
+        
+        function loadWithObject() {
+            const container = document.getElementById('viewerContainer');
+            const code = `<object data="${pdfPath}" type="application/pdf">
+    <p>PDF cannot be displayed</p>
+</object>`;
+            container.innerHTML = code;
+            updateInfo('OBJECT with type="application/pdf"', code);
+        }
+        
+        function loadWithEmbedPlugin() {
+            const container = document.getElementById('viewerContainer');
+            // Try to force Adobe Reader plugin specifically
+            const code = `<embed src="${pdfPath}" type="application/pdf" pluginspage="http://www.adobe.com/products/acrobat/readstep2.html" />`;
+            container.innerHTML = code;
+            updateInfo('EMBED with Adobe plugin hint', code);
+        }
+        
+        function clearViewer() {
+            const container = document.getElementById('viewerContainer');
+            container.innerHTML = '<p style="text-align: center; padding-top: 250px; color: #999;">Click a button above to load the PDF</p>';
+            document.getElementById('viewerInfo').style.display = 'none';
+        }
+        
+        // Log browser info
+        console.log('User Agent:', navigator.userAgent);
+        console.log('PDF Plugin:', navigator.mimeTypes['application/pdf']);
+        
+        // Check for Adobe Reader plugin
+        function checkAdobePlugin() {
+            const plugins = navigator.plugins;
+            let adobeFound = false;
+            
+            for (let i = 0; i < plugins.length; i++) {
+                if (plugins[i].name.toLowerCase().includes('adobe') || 
+                    plugins[i].name.toLowerCase().includes('acrobat')) {
+                    console.log('Adobe plugin found:', plugins[i].name);
+                    adobeFound = true;
+                }
+            }
+            
+            if (!adobeFound) {
+                console.log('No Adobe Reader browser plugin detected');
+            }
+            
+            return adobeFound;
+        }
+        
+        // Check on page load
+        window.onload = function() {
+            const hasAdobe = checkAdobePlugin();
+            if (!hasAdobe) {
+                const warning = document.createElement('div');
+                warning.className = 'error';
+                warning.innerHTML = '<strong>Note:</strong> Adobe Reader browser plugin not detected. PDFs will use the browser\'s built-in viewer.';
+                document.body.insertBefore(warning, document.body.firstChild.nextSibling);
+            }
+        };
+    </script>
+
+    <script src="api-config.js"></script>
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+</body>
+</html>

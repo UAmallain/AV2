@@ -1,0 +1,137 @@
+/* Auto-hide file panel styles for PDF reports */
+
+/* Make split-view full height */
+.split-view {
+    position: relative;
+    height: calc(100vh - 60px); /* Adjust based on header height */
+    display: flex;
+    overflow: hidden;
+}
+
+/* File list panel auto-hide styles */
+.file-list-panel {
+    position: relative;
+    width: 400px;
+    background-color: var(--bg-primary);
+    border-right: 1px solid var(--border-color);
+    transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+/* Auto-collapsed state - only show toggle button */
+.file-list-panel.auto-hidden {
+    width: 20px;
+}
+
+/* Hover state - expand panel */
+.file-list-panel.auto-hidden:hover,
+.file-list-panel.expand {
+    width: 400px;
+}
+
+/* Hide content when collapsed */
+.file-list-panel.auto-hidden #fileList {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Show content when expanded */
+.file-list-panel.auto-hidden:hover #fileList,
+.file-list-panel.expand #fileList {
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0.1s;
+}
+
+/* File list container */
+#fileList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    padding-right: 2rem;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Toggle button adjustments */
+.panel-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    z-index: 100;
+    padding: 0;
+}
+
+/* Arrow always at top */
+.arrow-container {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+/* Rotate arrow when collapsed */
+.file-list-panel.auto-hidden .arrow-container svg {
+    transform: rotate(180deg);
+}
+
+/* PDF viewer takes remaining space */
+.pdf-viewer-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-secondary);
+    height: 100%;
+}
+
+.pdf-viewer {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: white;
+    flex: 1;
+}
+
+/* Selected file highlighting */
+.file-item.selected {
+    background-color: var(--primary-color) !important;
+    color: white;
+}
+
+.file-item.selected .file-name,
+.file-item.selected .file-size {
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .file-list-panel,
+    .file-list-panel.auto-hidden:hover,
+    .file-list-panel.expand {
+        width: 300px;
+    }
+}

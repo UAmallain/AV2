@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>API Connectivity Diagnosis</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .good { background-color: #d4edda; }
+        .bad { background-color: #f8d7da; }
+        .info { background-color: #d1ecf1; }
+        pre { background: #f8f9fa; padding: 10px; overflow: auto; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>API Connectivity Diagnosis</h1>
+    
+    <div class="test">
+        <h2>Environment Information</h2>
+        <div id="envInfo"></div>
+    </div>
+    
+    <div class="test">
+        <h2>1. API Configuration</h2>
+        <button onclick="checkApiConfig()">Check API Config</button>
+        <div id="apiConfigResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>2. Direct API Test</h2>
+        <button onclick="testDirectApi()">Test Direct API Call</button>
+        <div id="directApiResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>3. CORS Headers Test</h2>
+        <button onclick="testCors()">Test CORS</button>
+        <div id="corsResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>4. Network Path Test</h2>
+        <button onclick="testNetworkPath()">Test Network Paths</button>
+        <div id="networkResult"></div>
+    </div>
+
+    <div class="test">
+        <h2>5. Browser Console Errors</h2>
+        <p>Check the browser console (F12) for any errors and paste them here:</p>
+        <textarea id="consoleErrors" rows="5" style="width: 100%;"></textarea>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script>
+        // Show environment info
+        document.getElementById('envInfo').innerHTML = `
+            <div class="info">
+                <strong>Current Location:</strong> ${window.location.href}<br>
+                <strong>Protocol:</strong> ${window.location.protocol}<br>
+                <strong>Hostname:</strong> ${window.location.hostname}<br>
+                <strong>User Agent:</strong> ${navigator.userAgent}<br>
+                <strong>Referrer:</strong> ${document.referrer || 'None'}
+            </div>
+        `;
+        
+        function checkApiConfig() {
+            const resultDiv = document.getElementById('apiConfigResult');
+            resultDiv.innerHTML = `
+                <div class="info">
+                    <strong>API_BASE_URL:</strong> ${typeof API_BASE_URL !== 'undefined' ? API_BASE_URL : 'NOT DEFINED'}<br>
+                    <strong>Expected:</strong> http://appsrv5/AV2.API/api
+                </div>
+            `;
+            
+            // Check if API URL is accessible
+            if (typeof API_BASE_URL !== 'undefined') {
+                resultDiv.innerHTML += `<div class="info">Testing connection to: ${API_BASE_URL}</div>`;
+            }
+        }
+        
+        async function testDirectApi() {
+            const resultDiv = document.getElementById('directApiResult');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const testUrls = [
+                    API_BASE_URL + '/campaigns/ratesheets',
+                    'http://appsrv5/AV2.API/api/campaigns/ratesheets',
+                    'http://appsrv5:80/AV2.API/api/campaigns/ratesheets'
+                ];
+                
+                let results = [];
+                
+                for (const url of testUrls) {
+                    try {
+                        const startTime = performance.now();
+                        const response = await fetch(url);
+                        const endTime = performance.now();
+                        const duration = (endTime - startTime).toFixed(2);
+                        
+                        results.push({
+                            url: url,
+                            status: response.status,
+                            statusText: response.statusText,
+                            duration: duration + 'ms',
+                            success: response.ok
+                        });
+                    } catch (error) {
+                        results.push({
+                            url: url,
+                            status: 'Failed',
+                            statusText: error.message,
+                            duration: 'N/A',
+                            success: false
+                        });
+                    }
+                }
+                
+                let html = '<h3>API Test Results:</h3>';
+                results.forEach(result => {
+                    const cssClass = result.success ? 'good' : 'bad';
+                    html += `
+                        <div class="${cssClass}">
+                            <strong>URL:</strong> ${result.url}<br>
+                            <strong>Status:</strong> ${result.status} ${result.statusText}<br>
+                            <strong>Time:</strong> ${result.duration}
+                        </div>
+                    `;
+                });
+                
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="bad">Error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testCors() {
+            const resultDiv = document.getElementById('corsResult');
+            resultDiv.innerHTML = 'Testing CORS headers...';
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/campaigns/ratesheets', {
+                    method: 'OPTIONS'
+                });
+                
+                let html = '<h3>CORS Headers:</h3><pre>';
+                const corsHeaders = [
+                    'access-control-allow-origin',
+                    'access-control-allow-methods',
+                    'access-control-allow-headers',
+                    'access-control-allow-credentials'
+                ];
+                
+                corsHeaders.forEach(header => {
+                    const value = response.headers.get(header);
+                    if (value) {
+                        html += `${header}: ${value}\n`;
+                    }
+                });
+                
+                html += '</pre>';
+                
+                // Check if CORS is properly configured
+                const allowOrigin = response.headers.get('access-control-allow-origin');
+                if (!allowOrigin || allowOrigin === 'null') {
+                    html += '<div class="bad">⚠️ CORS not configured or blocking requests</div>';
+                } else if (allowOrigin === '*') {
+                    html += '<div class="good">✓ CORS allows all origins</div>';
+                } else {
+                    html += '<div class="info">CORS allows: ' + allowOrigin + '</div>';
+                }
+                
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="bad">CORS test failed: ${error.message}</div>`;
+            }
+        }
+        
+        function testNetworkPath() {
+            const resultDiv = document.getElementById('networkResult');
+            
+            // Create invisible image tags to test connectivity
+            const testUrls = [
+                { name: 'Web Server (vnprtlsrv1)', url: 'http://vnprtlsrv1/favicon.ico' },
+                { name: 'API Server (appsrv5)', url: 'http://appsrv5/favicon.ico' },
+                { name: 'API Endpoint', url: 'http://appsrv5/AV2.API/favicon.ico' }
+            ];
+            
+            let html = '<h3>Network Path Tests:</h3>';
+            let completed = 0;
+            
+            testUrls.forEach(test => {
+                const img = new Image();
+                const startTime = performance.now();
+                
+                img.onload = function() {
+                    const duration = (performance.now() - startTime).toFixed(2);
+                    html += `<div class="good">✓ ${test.name} - Reachable (${duration}ms)</div>`;
+                    completed++;
+                    if (completed === testUrls.length) {
+                        resultDiv.innerHTML = html;
+                    }
+                };
+                
+                img.onerror = function() {
+                    html += `<div class="bad">✗ ${test.name} - Not reachable</div>`;
+                    completed++;
+                    if (completed === testUrls.length) {
+                        resultDiv.innerHTML = html;
+                    }
+                };
+                
+                img.src = test.url + '?t=' + Date.now();
+            });
+        }
+    </script>
+</body>
+</html>

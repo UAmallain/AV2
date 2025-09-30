@@ -1,0 +1,23 @@
+ Volume in drive O has no label.
+ Volume Serial Number is 684B-D236
+
+ Directory of O:\
+
+06/16/25  02:18 PM            13,658 cdetail.asp
+06/16/25  10:30 AM            14,366 teamdailycc-with-percent.asp
+06/14/25  06:44 PM             7,176 teamsales-json-minimal-v6.asp
+06/15/25  02:25 PM            14,883 teamweeklycc-with-percent.asp
+               4 File(s)         50,083 bytes
+
+ Directory of O:\api
+
+06/16/25  04:51 PM             5,605 contact-search.asp
+06/18/25  07:49 AM            11,375 dirlist-api-v5.asp
+06/15/25  10:25 AM             3,012 ratesheet-detail.asp
+06/15/25  12:07 PM             1,110 ratesheets-campaigns.asp
+06/18/25  04:20 PM               905 teamsales-unified.asp
+               5 File(s)         22,007 bytes
+
+     Total Files Listed:
+               9 File(s)         72,090 bytes
+               0 Dir(s)  71,355,084,800 bytes free

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Letters & Ratesheets - Agent Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <style>
+        /* Container layout */
+        .rates-container {
+            display: flex;
+            height: calc(100vh - 60px);
+            background-color: var(--bg-secondary);
+        }
+
+        /* Left panel - province/campaign selector */
+        .province-panel {
+            width: 300px;
+            background-color: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .province-panel.collapsed {
+            width: 60px;
+        }
+
+        /* Province headers */
+        .province-section {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .province-header {
+            padding: 1rem 1.5rem;
+            background-color: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color var(--transition-fast);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .province-header:hover {
+            background-color: #e3e8f0;
+        }
+
+        .province-header.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .province-arrow {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+            fill: currentColor;
+        }
+
+        .province-header.active .province-arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Campaign list */
+        .campaign-list {
+            display: none;
+            background-color: var(--bg-primary);
+            padding: 0.5rem 0;
+        }
+
+        .province-section.expanded .campaign-list {
+            display: block;
+        }
+
+        .campaign-item {
+            padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .campaign-item:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .campaign-item.active {
+            background-color: #e3e8f0;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .campaign-item.has-submenu {
+            font-weight: 500;
+        }
+
+        .campaign-submenu {
+            display: none;
+            padding-left: 1rem;
+        }
+
+        .campaign-item.expanded + .campaign-submenu {
+            display: block;
+        }
+
+        .submenu-item {
+            padding: 0.5rem 1.5rem 0.5rem 3.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.825rem;
+        }
+
+        .submenu-item:hover {
+            background-color: var(--bg-secondary);
+            color: var(--primary-color);
+        }
+
+        /* Content area */
+        .content-area {
+            flex: 1;
+            background-color: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header {
+            padding: 2rem;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .content-header h1 {
+            font-size: 1.875rem;
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .content-header p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* PDF viewer */
+        .pdf-viewer {
+            flex: 1;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            background-color: white;
+        }
+
+        /* Empty state */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            fill: var(--text-secondary);
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Panel header with title */
+        .panel-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            background-color: var(--bg-primary);
+            position: relative;
+        }
+
+        .panel-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .province-panel.collapsed .panel-header h2 {
+            opacity: 0;
+        }
+
+        /* Toggle button */
+        .panel-toggle {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel-toggle:hover {
+            background-color: #2563eb;
+        }
+
+        .panel-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .province-panel.collapsed .panel-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        /* Hide elements when collapsed */
+        .province-panel.collapsed #provinceList {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .rates-container {
+                flex-direction: column;
+            }
+
+            .province-panel {
+                width: 100%;
+                height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .province-panel.collapsed {
+                height: 60px;
+            }
+
+            .panel-toggle {
+                top: auto;
+                bottom: 10px;
+                right: 10px;
+                transform: none;
+                width: 32px;
+                height: 32px;
+                border-radius: 6px;
+            }
+
+            .panel-toggle svg {
+                transform: rotate(90deg);
+            }
+
+            .province-panel.collapsed .panel-toggle svg {
+                transform: rotate(-90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mega Menu Container -->
+    <div id="mega-menu-container"></div>
+
+    <!-- Main Content -->
+    <main class="rates-container">
+        <!-- Left Panel - Province/Campaign Selector -->
+        <aside class="province-panel">
+            <div class="panel-header">
+                <h2>Select Province & Campaign</h2>
+                <button class="panel-toggle" id="panelToggle" title="Toggle panel">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Province sections -->
+            <div id="provinceList">
+                <!-- AB -->
+                <div class="province-section" data-province="AB">
+                    <div class="province-header" onclick="toggleProvince('AB')">
+                        <span>Alberta</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('AB', 'ABCL', '/tsr/av2/docs/ratesheets/abcl/ratesheet.pdf'); return false;">ABCL</a>
+                    </div>
+                </div>
+
+                <!-- BC -->
+                <div class="province-section" data-province="BC">
+                    <div class="province-header" onclick="toggleProvince('BC')">
+                        <span>British Columbia</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('BC', 'BCCL', '/tsr/av2/docs/ratesheets/bccl/letter&rates.pdf'); return false;">BCCL</a>                        
+                    </div>
+                </div>
+
+                <!-- MB -->
+                <div class="province-section" data-province="MB">
+                    <div class="province-header" onclick="toggleProvince('MB')">
+                        <span>Manitoba</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('MB', 'MBCL', '/tsr/av2/docs/ratesheets/MBCL/Rates09.pdf'); return false;">MBCL</a>                    </div>
+                </div>
+
+                <!-- NB -->
+                <div class="province-section" data-province="NB">
+                    <div class="province-header" onclick="toggleProvince('NB')">
+                        <span>New Brunswick</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NB', 'NBPA', '/tsr/av2/docs/ratesheets/nbpa/nbpa_rates.pdf'); return false;">NBPA</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NB', 'NBCL', '/tsr/av2/docs/ratesheets/nbcl/letter%20&%20rate%20sheet%20-en.pdf'); return false;">NBCL</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NB', 'NBFC', '/tsr/av2/docs/ratesheets/nbfc/nbfc_rates.pdf'); return false;">NBFC</a>
+                    </div>
+                </div>
+
+                <!-- NL -->
+                <div class="province-section" data-province="NL">
+                    <div class="province-header" onclick="toggleProvince('NL')">
+                        <span>Newfoundland & Labrador</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NL', 'NLCP', '/tsr/av2/docs/ratesheets/nlcp/nlcp_rates.pdf'); return false;">NLCP</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NL', 'NLCL', '/tsr/av2/docs/ratesheets/nlcl/rates.pdf'); return false;">NLCL</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NL', 'RNCA', '/tsr/av2/docs/ratesheets/rnca/rnca_rates.pdf'); return false;">RNCA</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NL', 'NLFF', '/tsr/av2/docs/ratesheets/NLFF/rates.pdf'); return false;">NLFF</a>
+                    </div>
+                </div>
+
+                <!-- NS -->
+                <div class="province-section" data-province="NS">
+                    <div class="province-header" onclick="toggleProvince('NS')">
+                        <span>Nova Scotia</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NS', 'NSCL', '/tsr/av2/docs/ratesheets/nscl/rates.pdf'); return false;">NSCL</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NS', 'PANS', '/tsr/av2/docs/ratesheets/pans/rates.pdf'); return false;">PANS</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NS', 'NSGS', '/tsr/av2/docs/ratesheets/nsgs/Rate%20Sheet.pdf'); return false;">NSGS</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('NS', 'NSUC', '/tsr/av2/docs/ratesheets/nsuc/rates.pdf'); return false;">NSUC</a>
+                    </div>
+                </div>
+
+                <!-- PE -->
+                <div class="province-section" data-province="PE">
+                    <div class="province-header" onclick="toggleProvince('PE')">
+                        <span>Prince Edward Island</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('PE', 'PECL', '/tsr/av2/docs/ratesheets/pecl/letter%20&%20rate%20sheet.pdf'); return false;">PECL</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('PE', 'PEPA', '/tsr/av2/docs/ratesheets/pepa/rates04.pdf'); return false;">PEPA</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('PE', 'PEUC', '/tsr/av2/docs/ratesheets/peuc/rates.pdf'); return false;">PEUC</a>
+                    </div>
+                </div>
+
+                <!-- SK -->
+                <div class="province-section" data-province="SK">
+                    <div class="province-header" onclick="toggleProvince('SK')">
+                        <span>Saskatchewan</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('SK', 'SKCL', '/tsr/av2/docs/ratesheets/skcl/rates.pdf'); return false;">SKCL</a>
+                        <a href="#" class="campaign-item" onclick="selectCampaign('SK', 'SKPA', '/tsr/av2/docs/ratesheets/skpa/rates.pdf'); return false;">SKPA</a>
+                    </div>
+                </div>                
+
+                <!-- ON -->
+                <div class="province-section" data-province="ON">
+                    <div class="province-header" onclick="toggleProvince('ON')">
+                        <span>Ontario</span>
+                        <svg class="province-arrow" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="campaign-list">
+                        <a href="#" class="campaign-item" onclick="selectCampaign('ON', 'ONCL', '/tsr/av2/docs/ratesheets/oncl/rates.pdf'); return false;">ONCL</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="content-area">
+            <div class="content-header">
+                <h1 id="ratesheetTitle">Letters & Ratesheets</h1>
+                <p id="ratesheetDescription">Select a campaign from the left panel to view its ratesheet</p>
+            </div>
+            
+            <div class="pdf-viewer">
+                <div id="pdfContent" class="empty-state">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    <p>Select a ratesheet to view</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+    <script src="rates-modern.js"></script>
+</body>
+</html>

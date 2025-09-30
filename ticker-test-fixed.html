@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Ticker Test - Fixed Layout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <link rel="stylesheet" href="modern/css/styles.css">
+    <link rel="stylesheet" href="modern/css/responsive.css">
+    <style>
+        /* Force refresh ticker styles */
+        body { 
+            margin: 0; 
+            padding: 0;
+        }
+        
+        /* Add version number to force cache refresh */
+        .ticker-version::after {
+            content: "v4.0 - Compact";
+            position: absolute;
+            right: 10px;
+            top: 5px;
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu container - will be populated by JavaScript -->
+    <div id="mega-menu-container"></div>
+    
+    <!-- The ticker will be automatically inserted here by ticker.js -->
+
+    <main class="main-content">
+        <section class="content-section">
+            <div class="container">
+                <h1>Ticker Layout Test - Horizontal Tier Layout</h1>
+                <p>This page tests the ticker with horizontal tier arrangement.</p>
+                
+                <h2>New Layout Features:</h2>
+                <ul>
+                    <li>Tiers are arranged horizontally: T1 → T2 → T3 → T4</li>
+                    <li>Each section header (Highest Sale, CC Sale, etc.) is at the top</li>
+                    <li>All tier records for that category are displayed in a row below</li>
+                    <li>Wider sections (600px) to accommodate all tiers</li>
+                    <li>Color-coded tier badges and values</li>
+                </ul>
+                
+                <button onclick="location.reload(true)">Force Reload</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="mega-menu.js"></script>
+    <!-- Add timestamp to force refresh -->
+    <script>
+        var script = document.createElement('script');
+        script.src = 'ticker.js?' + new Date().getTime();
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>

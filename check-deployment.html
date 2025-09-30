@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Deployment Check</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .good { background: #d4edda; padding: 10px; margin: 10px 0; }
+        .bad { background: #f8d7da; padding: 10px; margin: 10px 0; }
+        pre { background: #f8f9fa; padding: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>Publications Page Deployment Check</h1>
+    
+    <h2>1. Script Reference Check</h2>
+    <div id="scriptCheck"></div>
+    
+    <h2>2. HTML Structure Check</h2>
+    <div id="structureCheck"></div>
+    
+    <h2>3. File Timestamps</h2>
+    <div id="timestamps"></div>
+    
+    <script>
+        // Check what's actually loaded
+        fetch('publications.html')
+            .then(response => response.text())
+            .then(html => {
+                // Check script reference
+                const scriptDiv = document.getElementById('scriptCheck');
+                if (html.includes('publications.js')) {
+                    scriptDiv.innerHTML = '<div class="good">✓ Correctly references publications.js</div>';
+                } else if (html.includes('publications-modern-enhanced.js')) {
+                    scriptDiv.innerHTML = '<div class="bad">✗ Still references publications-modern-enhanced.js</div>';
+                } else {
+                    scriptDiv.innerHTML = '<div class="bad">✗ No publications script found</div>';
+                }
+                
+                // Check HTML structure
+                const structureDiv = document.getElementById('structureCheck');
+                let structureIssues = [];
+                
+                if (html.includes('class="content-area"')) {
+                    structureIssues.push('Still has old "content-area" structure');
+                }
+                if (!html.includes('class="document-viewer"')) {
+                    structureIssues.push('Missing "document-viewer" class');
+                }
+                if (!html.includes('api-config.js')) {
+                    structureIssues.push('Missing api-config.js reference');
+                }
+                if (!html.includes('<div class="toast"')) {
+                    structureIssues.push('Missing toast notification div');
+                }
+                
+                if (structureIssues.length === 0) {
+                    structureDiv.innerHTML = '<div class="good">✓ HTML structure is correct</div>';
+                } else {
+                    structureDiv.innerHTML = '<div class="bad">✗ Issues found:<br>' + 
+                        structureIssues.map(i => '- ' + i).join('<br>') + '</div>';
+                }
+                
+                // Show a snippet of the HTML
+                const scriptMatch = html.match(/<!-- Scripts -->[\s\S]*?<\/body>/);
+                if (scriptMatch) {
+                    structureDiv.innerHTML += '<h3>Script section found:</h3><pre>' + 
+                        scriptMatch[0].replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>';
+                }
+            })
+            .catch(err => {
+                document.getElementById('scriptCheck').innerHTML = 
+                    '<div class="bad">Error loading publications.html: ' + err + '</div>';
+            });
+            
+        // Check file timestamps
+        const files = ['publications.html', 'publications.js', 'publications-modern-enhanced.js'];
+        const timestampDiv = document.getElementById('timestamps');
+        
+        files.forEach(file => {
+            fetch(file, { method: 'HEAD' })
+                .then(response => {
+                    const lastMod = response.headers.get('last-modified');
+                    const status = response.ok ? 'good' : 'bad';
+                    timestampDiv.innerHTML += `<div class="${status}">${file}: ${lastMod || 'No timestamp'}</div>`;
+                })
+                .catch(err => {
+                    timestampDiv.innerHTML += `<div class="bad">${file}: Not found</div>`;
+                });
+        });
+    </script>
+</body>
+</html>

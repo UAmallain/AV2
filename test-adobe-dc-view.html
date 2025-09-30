@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Adobe DC View SDK Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        #adobe-dc-view {
+            width: 100%;
+            height: 800px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Adobe DC View SDK Test</h1>
+    
+    <div class="warning">
+        <strong>Note:</strong> You need to get a free Client ID from Adobe:
+        <ol>
+            <li>Go to <a href="https://developer.adobe.com/console" target="_blank">Adobe Developer Console</a></li>
+            <li>Create a new project</li>
+            <li>Add PDF Embed API</li>
+            <li>Get your Client ID (API Key)</li>
+            <li>Add your domain to the allowed list (including localhost for testing)</li>
+        </ol>
+    </div>
+    
+    <div class="info">
+        This uses Adobe's official PDF viewer SDK - the modern replacement for the browser plugin.
+    </div>
+    
+    <div class="controls">
+        <button onclick="loadPDF('docs/ratesheets/ABCL/Ratesheet.pdf', 'ABCL Ratesheet')">Load ABCL Ratesheet</button>
+        <button onclick="loadPDF('docs/ratesheets/BCCL/letter&rates.pdf', 'BCCL Rates')">Load BCCL Rates</button>
+        <button onclick="loadPDF('docs/ratesheets/PECL/letter & rate sheet.pdf', 'PECL Rates')">Load PECL Rates</button>
+    </div>
+    
+    <!-- Adobe DC View Container -->
+    <div id="adobe-dc-view"></div>
+    
+    <!-- Adobe DC View SDK -->
+    <script src="https://documentservices.adobe.com/view-sdk/viewer.js"></script>
+    <script type="text/javascript">
+        // IMPORTANT: Replace with your actual Client ID from Adobe Developer Console
+        const CLIENT_ID = "YOUR_CLIENT_ID_HERE";
+        
+        let adobeDCView;
+        
+        document.addEventListener("adobe_dc_view_sdk.ready", function() {
+            adobeDCView = new AdobeDC.View({
+                clientId: CLIENT_ID,
+                divId: "adobe-dc-view"
+            });
+            
+            // Load default PDF
+            loadPDF('docs/ratesheets/ABCL/Ratesheet.pdf', 'ABCL Ratesheet');
+        });
+        
+        function loadPDF(pdfUrl, fileName) {
+            if (!adobeDCView) {
+                alert('Adobe DC View SDK not ready yet. Please wait...');
+                return;
+            }
+            
+            // Convert relative URL to absolute URL
+            const absoluteUrl = new URL(pdfUrl, window.location.href).href;
+            
+            try {
+                adobeDCView.previewFile({
+                    content: {
+                        location: {
+                            url: absoluteUrl
+                        }
+                    },
+                    metaData: {
+                        fileName: fileName + ".pdf"
+                    }
+                }, {
+                    embedMode: "SIZED_CONTAINER",
+                    showDownloadPDF: true,
+                    showPrintPDF: true,
+                    showLeftHandPanel: true,
+                    showAnnotationTools: false,
+                    showFullScreen: true
+                });
+                
+                console.log('Loading PDF:', absoluteUrl);
+            } catch (error) {
+                console.error('Error loading PDF:', error);
+                alert('Error loading PDF. Check console for details.');
+            }
+        }
+        
+        // Check if client ID is set
+        if (CLIENT_ID === "YOUR_CLIENT_ID_HERE") {
+            document.body.insertAdjacentHTML('afterbegin', 
+                '<div style="background: #f44336; color: white; padding: 20px; margin-bottom: 20px; font-weight: bold;">' +
+                '⚠️ CLIENT ID NOT SET! Edit this file and replace YOUR_CLIENT_ID_HERE with your actual Adobe Client ID.' +
+                '</div>'
+            );
+        }
+    </script>
+</body>
+</html>

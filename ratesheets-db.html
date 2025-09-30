@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Ratesheets - Agent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mega-menu.css">
+    <style>
+        .ratesheets-section {
+            padding: 2rem 0;
+        }
+        .ratesheets-header {
+            margin-bottom: 2rem;
+        }
+        .ratesheets-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .campaign-selector {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #374151;
+        }
+        .form-group select {
+            padding: 0.625rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #1f2937;
+            background-color: white;
+            min-width: 150px;
+        }
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .btn-load {
+            padding: 0.625rem 1.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-load:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-load:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .ratesheet-viewer {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 400px;
+        }
+        .no-selection {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+        }
+        .no-selection svg {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            color: #d1d5db;
+        }
+        .loading-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f4f6;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .error-message {
+            background-color: #fee;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .info-note {
+            background-color: #eff6ff;
+            border: 1px solid #3b82f6;
+            color: #1e40af;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        /* Ratesheet content styles */
+        .ratesheet-content {
+            padding: 2rem;
+        }
+        .ratesheet-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        .ratesheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        .ratesheet-table thead {
+            background-color: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .ratesheet-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .ratesheet-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            color: #1f2937;
+        }
+        .ratesheet-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        .ratesheet-table .text-right {
+            text-align: right;
+        }
+        .ratesheet-table .total-price {
+            font-weight: 600;
+            color: #059669;
+        }
+        @media (max-width: 640px) {
+            .ratesheet-table {
+                font-size: 0.875rem;
+            }
+            .ratesheet-table th,
+            .ratesheet-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu container - will be populated by JavaScript -->
+    <div id="mega-menu-container"></div>
+
+    <main class="main-content">
+        <section class="ratesheets-section">
+            <div class="container">
+                <div class="ratesheets-header">
+                    <h2>Ratesheets (Database)</h2>
+                    <p>Select a campaign code to view the corresponding ratesheet from the database.</p>
+                </div>
+                
+                <div class="info-note">
+                    <strong>Note:</strong> This version loads ratesheets dynamically from the database. For PDF-based ratesheets with better formatting, use the <a href="rates-modern.html">PDF version</a>.
+                </div>
+
+                <div class="campaign-selector">
+                    <div class="form-group">
+                        <label for="campaignSelect">Campaign Code:</label>
+                        <select id="campaignSelect" name="caid">
+                            <option value="">Loading campaigns...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="errorContainer"></div>
+
+                <div class="ratesheet-viewer" id="ratesheetViewer">
+                    <div class="no-selection">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        <h3>No Ratesheet Selected</h3>
+                        <p>Please select a campaign code from the dropdown above to view its ratesheet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="mega-menu.js"></script>
+    <script src="ticker.js"></script>
+    <script src="ratesheets.js"></script>
+</body>
+</html>

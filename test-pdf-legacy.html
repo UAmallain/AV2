@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Legacy PDF Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-container { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .viewer { width: 100%; height: 600px; border: 1px solid #999; }
+        h2 { color: #333; }
+        .note { background: #fffbcc; padding: 10px; margin: 10px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Legacy PDF Viewing Methods Test</h1>
+    
+    <div class="note">
+        <strong>Note:</strong> If Adobe Reader was working last week, it was likely due to one of these methods.
+    </div>
+
+    <div class="test-container">
+        <h2>Method 1: ActiveX Object (IE/IE Mode Only)</h2>
+        <p>This only works in Internet Explorer or Edge IE Mode:</p>
+        <object classid="clsid:CA8A9780-280D-11CF-A24D-444553540000" width="100%" height="600">
+            <param name="src" value="docs/ratesheets/ABCL/Ratesheet.pdf">
+            <embed src="docs/ratesheets/ABCL/Ratesheet.pdf" width="100%" height="600" type="application/pdf">
+        </object>
+    </div>
+
+    <div class="test-container">
+        <h2>Method 2: Object with Adobe MIME Type</h2>
+        <object data="docs/ratesheets/ABCL/Ratesheet.pdf" type="application/pdf" width="100%" height="600">
+            <embed src="docs/ratesheets/ABCL/Ratesheet.pdf" type="application/pdf" width="100%" height="600">
+            <p>If you see this text, your browser doesn't support embedded PDFs.</p>
+        </object>
+    </div>
+
+    <div class="test-container">
+        <h2>Method 3: Direct Embed with Plugin Page</h2>
+        <embed 
+            src="docs/ratesheets/ABCL/Ratesheet.pdf" 
+            type="application/pdf"
+            width="100%" 
+            height="600"
+            pluginspage="http://www.adobe.com/products/acrobat/readstep2.html">
+    </div>
+
+    <div class="test-container">
+        <h2>Method 4: Force Download Link</h2>
+        <p>This forces the PDF to open in the default system PDF viewer:</p>
+        <a href="docs/ratesheets/ABCL/Ratesheet.pdf" download>Download and Open in Adobe Reader</a>
+    </div>
+
+    <script>
+        // Check browser and plugin info
+        console.log('Browser:', navigator.userAgent);
+        
+        // Check for IE/Edge IE Mode
+        const isIE = /MSIE|Trident/.test(navigator.userAgent);
+        const isEdgeIEMode = window.navigator.userAgent.includes('Edg/') && document.documentMode;
+        
+        if (isIE || isEdgeIEMode) {
+            document.body.insertAdjacentHTML('afterbegin', 
+                '<div style="background: #4CAF50; color: white; padding: 10px; margin-bottom: 20px;">' +
+                'IE/IE Mode detected - ActiveX controls may work</div>'
+            );
+        }
+        
+        // Check for Adobe plugin
+        let hasAdobePlugin = false;
+        if (navigator.plugins) {
+            for (let i = 0; i < navigator.plugins.length; i++) {
+                if (navigator.plugins[i].name.toLowerCase().includes('adobe')) {
+                    hasAdobePlugin = true;
+                    console.log('Adobe plugin found:', navigator.plugins[i].name);
+                }
+            }
+        }
+        
+        if (!hasAdobePlugin) {
+            console.log('No Adobe plugin detected in this browser');
+        }
+    </script>
+</body>
+</html>

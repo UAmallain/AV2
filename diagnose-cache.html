@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Cache Diagnosis</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .good { background-color: #d4edda; }
+        .bad { background-color: #f8d7da; }
+        .info { background-color: #d1ecf1; }
+        pre { background: #f8f9fa; padding: 10px; overflow: auto; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Publications Page Cache Diagnosis</h1>
+    
+    <div class="test">
+        <h2>1. Force Fresh Load Test</h2>
+        <p>This will load publications.html with cache-busting parameters:</p>
+        <button onclick="testFreshLoad()">Test Fresh Load</button>
+        <div id="freshLoadResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>2. Direct File Access</h2>
+        <p>Try accessing the files directly:</p>
+        <button onclick="window.open('publications.html?nocache=' + Date.now(), '_blank')">Open publications.html with cache bust</button>
+        <button onclick="window.open('publications.js?nocache=' + Date.now(), '_blank')">Open publications.js with cache bust</button>
+    </div>
+    
+    <div class="test">
+        <h2>3. Server Headers Check</h2>
+        <button onclick="checkHeaders()">Check HTTP Headers</button>
+        <div id="headersResult"></div>
+    </div>
+    
+    <div class="test">
+        <h2>4. File Content Hash</h2>
+        <button onclick="checkFileHash()">Check File Hash</button>
+        <div id="hashResult"></div>
+    </div>
+
+    <div class="test">
+        <h2>5. Network Timing</h2>
+        <button onclick="checkTiming()">Check Load Times</button>
+        <div id="timingResult"></div>
+    </div>
+
+    <script>
+        function testFreshLoad() {
+            const resultDiv = document.getElementById('freshLoadResult');
+            resultDiv.innerHTML = 'Loading...';
+            
+            const timestamp = Date.now();
+            const url = 'publications.html?' + timestamp;
+            
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    let result = '<div class="info">Loaded from: ' + url + '</div>';
+                    
+                    // Check for key indicators
+                    if (html.includes('publications.js')) {
+                        result += '<div class="good">✓ Correctly references publications.js</div>';
+                    } else if (html.includes('publications-modern-enhanced.js')) {
+                        result += '<div class="bad">✗ Still references publications-modern-enhanced.js</div>';
+                    }
+                    
+                    if (html.includes('api-config.js')) {
+                        result += '<div class="good">✓ Includes api-config.js</div>';
+                    } else {
+                        result += '<div class="bad">✗ Missing api-config.js</div>';
+                    }
+                    
+                    if (html.includes('class="document-viewer"')) {
+                        result += '<div class="good">✓ Has correct document-viewer structure</div>';
+                    } else {
+                        result += '<div class="bad">✗ Missing document-viewer structure</div>';
+                    }
+                    
+                    resultDiv.innerHTML = result;
+                })
+                .catch(err => {
+                    resultDiv.innerHTML = '<div class="bad">Error: ' + err + '</div>';
+                });
+        }
+        
+        function checkHeaders() {
+            const resultDiv = document.getElementById('headersResult');
+            resultDiv.innerHTML = 'Checking...';
+            
+            fetch('publications.html', { method: 'HEAD' })
+                .then(response => {
+                    let result = '<h3>Response Headers:</h3><pre>';
+                    const headers = ['cache-control', 'last-modified', 'etag', 'expires', 'pragma', 'age', 'x-cache'];
+                    
+                    headers.forEach(header => {
+                        const value = response.headers.get(header);
+                        if (value) {
+                            result += header + ': ' + value + '\n';
+                        }
+                    });
+                    
+                    result += '</pre>';
+                    
+                    // Check for aggressive caching
+                    const cacheControl = response.headers.get('cache-control');
+                    if (cacheControl && cacheControl.includes('max-age')) {
+                        const maxAge = parseInt(cacheControl.match(/max-age=(\d+)/)[1]);
+                        if (maxAge > 3600) {
+                            result += '<div class="bad">⚠️ File is cached for ' + (maxAge/3600).toFixed(1) + ' hours</div>';
+                        }
+                    }
+                    
+                    resultDiv.innerHTML = result;
+                })
+                .catch(err => {
+                    resultDiv.innerHTML = '<div class="bad">Error: ' + err + '</div>';
+                });
+        }
+        
+        function checkFileHash() {
+            const resultDiv = document.getElementById('hashResult');
+            resultDiv.innerHTML = 'Calculating...';
+            
+            fetch('publications.html')
+                .then(response => response.text())
+                .then(html => {
+                    // Simple hash calculation
+                    let hash = 0;
+                    for (let i = 0; i < html.length; i++) {
+                        const char = html.charCodeAt(i);
+                        hash = ((hash << 5) - hash) + char;
+                        hash = hash & hash;
+                    }
+                    
+                    const fileSize = new Blob([html]).size;
+                    
+                    resultDiv.innerHTML = 
+                        '<div class="info">File size: ' + fileSize + ' bytes</div>' +
+                        '<div class="info">Hash: ' + hash + '</div>' +
+                        '<div class="info">First 100 chars: <pre>' + html.substring(0, 100) + '...</pre></div>';
+                })
+                .catch(err => {
+                    resultDiv.innerHTML = '<div class="bad">Error: ' + err + '</div>';
+                });
+        }
+        
+        function checkTiming() {
+            const resultDiv = document.getElementById('timingResult');
+            resultDiv.innerHTML = 'Testing load times...';
+            
+            const tests = [
+                { name: 'publications.html', url: 'publications.html' },
+                { name: 'publications.js', url: 'publications.js' },
+                { name: 'mega-menu.js', url: 'mega-menu.js' }
+            ];
+            
+            let results = [];
+            let completed = 0;
+            
+            tests.forEach(test => {
+                const startTime = performance.now();
+                
+                fetch(test.url + '?t=' + Date.now())
+                    .then(response => {
+                        const endTime = performance.now();
+                        const duration = (endTime - startTime).toFixed(2);
+                        
+                        results.push({
+                            name: test.name,
+                            duration: duration,
+                            size: response.headers.get('content-length') || 'unknown',
+                            status: response.status
+                        });
+                        
+                        completed++;
+                        if (completed === tests.length) {
+                            displayTimingResults(results);
+                        }
+                    })
+                    .catch(err => {
+                        results.push({
+                            name: test.name,
+                            duration: 'Error',
+                            size: 'Error',
+                            status: 'Error'
+                        });
+                        
+                        completed++;
+                        if (completed === tests.length) {
+                            displayTimingResults(results);
+                        }
+                    });
+            });
+        }
+        
+        function displayTimingResults(results) {
+            const resultDiv = document.getElementById('timingResult');
+            let html = '<table border="1" cellpadding="5"><tr><th>File</th><th>Load Time (ms)</th><th>Size</th><th>Status</th></tr>';
+            
+            results.forEach(result => {
+                const rowClass = result.duration === 'Error' ? 'bad' : 
+                               parseFloat(result.duration) > 1000 ? 'bad' : 
+                               parseFloat(result.duration) > 500 ? 'info' : 'good';
+                
+                html += `<tr class="${rowClass}">
+                    <td>${result.name}</td>
+                    <td>${result.duration}</td>
+                    <td>${result.size}</td>
+                    <td>${result.status}</td>
+                </tr>`;
+            });
+            
+            html += '</table>';
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
